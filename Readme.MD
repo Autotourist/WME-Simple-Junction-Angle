@@ -1,5 +1,7 @@
 # WME Simple Junction Angle
 
+[![Install from Greasy Fork](https://img.shields.io/badge/Install-Greasy%20Fork-670000?style=for-the-badge&logo=greasyfork&logoColor=white)](https://greasyfork.org/en/scripts/609356-wme-simple-junction-angle)
+
 **Language / Язык:** [English](#english) | [Русский](#русский)
 
 ---
@@ -25,7 +27,7 @@ It helps editors quickly check how Waze will announce turns at regular intersect
 Markers on the map are color-coded so you can read an intersection at a glance:
 
 | Marker Style | Meaning |
-| :--- | :--- |
+| --- | --- |
 | ⚪ **White** (dark gray border) | Standard turn onto a street with a **different name** |
 | 🔵 **Light Blue** (blue border) | Turn onto a segment with the **same primary street name** |
 | 🟠 **Orange** (red border) | Turn with a **manual instruction override** |
@@ -36,7 +38,12 @@ Markers on the map are color-coded so you can read an intersection at a glance:
 1. Install a userscript manager extension in your browser:
    * **Chrome / Edge / Brave:** [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/)
    * **Firefox:** [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) or [Violentmonkey](https://violentmonkey.github.io/)
-2. Install the `WME Simple Junction Angle` script (via Greasy Fork or by clicking the `.user.js` Raw link on GitHub).
+2. Click the button below to open the script page on Greasy Fork and click **Install this script**:
+
+   [![Install from Greasy Fork](https://img.shields.io/badge/Install-Greasy%20Fork-670000?style=for-the-badge&logo=greasyfork&logoColor=white)](https://greasyfork.org/en/scripts/609356-wme-simple-junction-angle)
+
+   Direct link: [https://greasyfork.org/en/scripts/609356-wme-simple-junction-angle](https://greasyfork.org/en/scripts/609356-wme-simple-junction-angle)
+
 3. Confirm the installation in your extension and open or refresh **Waze Map Editor**.
 
 ### How to Use
@@ -69,7 +76,7 @@ Markers on the map are color-coded so you can read an intersection at a glance:
 Маркеры на карте окрашены по типу поворота, чтобы ситуацию на перекрёстке было видно с первого взгляда:
 
 | Цвет маркера | Значение |
-| :--- | :--- |
+| --- | --- |
 | ⚪ **Белый** (тёмно-серая рамка) | Обычный поворот на улицу с **другим названием** |
 | 🔵 **Голубой** (синяя рамка) | Поворот на сегмент с **тем же основным названием улицы** |
 | 🟠 **Оранжевый** (красная рамка) | Поворот с **ручной инструкцией (Instruction Override)** |
@@ -80,7 +87,12 @@ Markers on the map are color-coded so you can read an intersection at a glance:
 1. Установите в браузер расширение для запуска пользовательских скриптов:
    * **Chrome / Edge / Яндекс.Браузер / Brave:** [Tampermonkey](https://www.tampermonkey.net/) или [Violentmonkey](https://violentmonkey.github.io/)
    * **Firefox:** [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) или [Violentmonkey](https://violentmonkey.github.io/)
-2. Установите скрипт `WME Simple Junction Angle` (через Greasy Fork или по прямой Raw-ссылке на файл `.user.js` на GitHub).
+2. Нажмите на кнопку ниже, чтобы перейти на страницу скрипта на Greasy Fork, и нажмите **Установить этот скрипт**:
+
+   [![Установить с Greasy Fork](https://img.shields.io/badge/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-Greasy%20Fork-670000?style=for-the-badge&logo=greasyfork&logoColor=white)](https://greasyfork.org/ru/scripts/609356-wme-simple-junction-angle)
+
+   Прямая ссылка: [https://greasyfork.org/ru/scripts/609356-wme-simple-junction-angle](https://greasyfork.org/ru/scripts/609356-wme-simple-junction-angle)
+
 3. Подтвердите установку в расширении и откройте или обновите **Waze Map Editor**.
 
 ### Как пользоваться
