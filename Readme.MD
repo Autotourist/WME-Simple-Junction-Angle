@@ -4,7 +4,7 @@
 
 | Angles at a roundabout relative to the entry | Angles at standard intersections |
 | :---: | :---: |
-| <a href="https://github.com/Autotourist/WME-Simple-Junction-Angle/blob/552579a12572b2db9fe5d5ba4762fd44fa9fc44d/Screenshot%202026-12-08%20094152.png"><img src="https://github.com/Autotourist/WME-Simple-Junction-Angle/blob/552579a12572b2db9fe5d5ba4762fd44fa9fc44d/Screenshot%202026-12-08%20094152.png" width="100%"></a> | <a href="https://github.com/Autotourist/WME-Simple-Junction-Angle/blob/552579a12572b2db9fe5d5ba4762fd44fa9fc44d/Screenshot%202026-12-08%20094122.png"><img src="https://github.com/Autotourist/WME-Simple-Junction-Angle/blob/552579a12572b2db9fe5d5ba4762fd44fa9fc44d/Screenshot%202026-12-08%20094122.png" width="100%"></a> |
+| <a href="https://raw.githubusercontent.com/Autotourist/WME-Simple-Junction-Angle/552579a12572b2db9fe5d5ba4762fd44fa9fc44d/Screenshot%202026-12-08%20094152.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Simple-Junction-Angle/552579a12572b2db9fe5d5ba4762fd44fa9fc44d/Screenshot%202026-12-08%20094152.png" width="100%"></a> | <a href="https://raw.githubusercontent.com/Autotourist/WME-Simple-Junction-Angle/552579a12572b2db9fe5d5ba4762fd44fa9fc44d/Screenshot%202026-12-08%20094122.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Simple-Junction-Angle/552579a12572b2db9fe5d5ba4762fd44fa9fc44d/Screenshot%202026-12-08%20094122.png" width="100%"></a> |
 
 **Language / Язык:** [English](#english) | [Русский](#русский)
 
