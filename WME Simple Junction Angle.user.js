@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WME Simple Junction Angle
 // @namespace    https://github.com/Autotourist/WME-Simple-Junction-Angle
-// @version      3.1.2
+// @version      2026.12.08.1
 // @license      GPL-3.0-or-later
 // @description  Shows junction angles, arrows and routing instructions in WME.
 // @author       Autotourist
