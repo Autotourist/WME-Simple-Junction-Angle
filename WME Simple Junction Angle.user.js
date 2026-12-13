@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WME Simple Junction Angle
 // @namespace    https://github.com/Autotourist/WME-Simple-Junction-Angle
-// @version      2026.12.08.1
+// @version      2026.12.13.1
 // @license      GPL-3.0-or-later
 // @description  Shows junction angles, arrows and routing instructions in WME.
 // @author       Autotourist
@@ -18,11 +18,43 @@
     'use strict';
 
     const WAZE_DEFAULT_STRAIGHT_TOLERANCE = 45.5;
+    const STORAGE_ENABLED_KEY = 'wme_simple_ja_enabled';
+
+    const isRu = (navigator.language || navigator.userLanguage || 'en').toLowerCase().startsWith('ru');
+    const L = isRu ? {
+        tabName: 'Junction Angle',
+        title: 'Simple Junction Angle',
+        toggleLabel: 'Показывать углы перекрёстков',
+        moreScripts: 'Другие скрипты от Autotourist ↗',
+        profileUrl: 'https://greasyfork.org/ru/users/1670546-autotourist'
+    } : {
+        tabName: 'Junction Angle',
+        title: 'Simple Junction Angle',
+        toggleLabel: 'Show junction angles',
+        moreScripts: 'More scripts by Autotourist ↗',
+        profileUrl: 'https://greasyfork.org/en/users/1670546-autotourist'
+    };
+
     let sdk;
     let angleFeatures = [];
     let featureCounter = 0;
     let placedMarkers = [];
     let updateTimeout = null;
+    let isEnabled = loadEnabledState();
+
+    function loadEnabledState() {
+        try {
+            const saved = localStorage.getItem(STORAGE_ENABLED_KEY);
+            if (saved !== null) return saved === 'true';
+        } catch (e) {}
+        return true;
+    }
+
+    function saveEnabledState(val) {
+        try {
+            localStorage.setItem(STORAGE_ENABLED_KEY, String(val));
+        } catch (e) {}
+    }
 
     async function initSdk() {
         if (window.SDK_INITIALIZED && typeof window.SDK_INITIALIZED.then === 'function') {
@@ -43,10 +75,105 @@
                 await sdk.Events.once({ eventName: 'wme-ready' });
             }
             setupLayerAndEvents();
+            await setupSidebarTab();
             debouncedHandleSelection();
         } catch (e) {
             console.error("WME Simple Junction Angle: SDK Initialization Error", e);
         }
+    }
+
+    async function setupSidebarTab() {
+        if (!sdk?.Sidebar || typeof sdk.Sidebar.registerScriptTab !== 'function') return;
+
+        const { tabLabel, tabPane } = await sdk.Sidebar.registerScriptTab();
+        tabLabel.innerText = L.tabName;
+        tabLabel.title = L.title;
+
+        const wrap = document.createElement('div');
+        Object.assign(wrap.style, {
+            padding: '10px 6px',
+            fontSize: '12px',
+            color: '#3d3d3d',
+            fontFamily: 'sans-serif'
+        });
+
+        const header = document.createElement('div');
+        Object.assign(header.style, {
+            fontWeight: '700',
+            fontSize: '13px',
+            marginBottom: '10px',
+            paddingBottom: '6px',
+            borderBottom: '1px solid #e0e0e0'
+        });
+        header.textContent = L.title;
+        wrap.appendChild(header);
+
+        const toggleRow = document.createElement('label');
+        Object.assign(toggleRow.style, {
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '8px',
+            background: '#f8f9fa',
+            border: '1px solid #e4e6e8',
+            borderRadius: '6px',
+            cursor: 'pointer',
+            userSelect: 'none',
+            fontWeight: '500'
+        });
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.id = 'wme-simple-ja-toggle';
+        checkbox.checked = isEnabled;
+        checkbox.style.margin = '0';
+        checkbox.style.cursor = 'pointer';
+
+        checkbox.addEventListener('change', () => {
+            isEnabled = checkbox.checked;
+            saveEnabledState(isEnabled);
+            try {
+                sdk.Map.setLayerVisibility({ layerName: 'simple_junction_angles', visibility: isEnabled });
+            } catch (e) {}
+            if (isEnabled) {
+                debouncedHandleSelection();
+            } else {
+                clearFeatures();
+            }
+        });
+
+        const labelText = document.createElement('span');
+        labelText.textContent = L.toggleLabel;
+
+        toggleRow.appendChild(checkbox);
+        toggleRow.appendChild(labelText);
+        wrap.appendChild(toggleRow);
+
+        const footer = document.createElement('div');
+        Object.assign(footer.style, {
+            marginTop: '14px',
+            paddingTop: '10px',
+            borderTop: '1px solid #e0e0e0',
+            textAlign: 'center',
+            fontSize: '11.5px'
+        });
+
+        const authorLink = document.createElement('a');
+        authorLink.href = L.profileUrl;
+        authorLink.target = '_blank';
+        authorLink.rel = 'noopener noreferrer';
+        authorLink.textContent = L.moreScripts;
+        Object.assign(authorLink.style, {
+            color: '#1e88e5',
+            textDecoration: 'none',
+            fontWeight: '500'
+        });
+        authorLink.addEventListener('mouseenter', () => { authorLink.style.textDecoration = 'underline'; });
+        authorLink.addEventListener('mouseleave', () => { authorLink.style.textDecoration = 'none'; });
+
+        footer.appendChild(authorLink);
+        wrap.appendChild(footer);
+        tabPane.appendChild(wrap);
     }
 
     function setupLayerAndEvents() {
@@ -112,7 +239,7 @@
                 styleRules: styleRules,
                 zIndex: 999999
             });
-            sdk.Map.setLayerVisibility({ layerName: 'simple_junction_angles', visibility: true });
+            sdk.Map.setLayerVisibility({ layerName: 'simple_junction_angles', visibility: isEnabled });
         } catch (e) {
             console.error("WME Simple Junction Angle: Layer creation error", e);
             return;
@@ -150,6 +277,7 @@
     function handleSelection() {
         clearFeatures();
         placedMarkers = [];
+        if (!isEnabled) return;
         const selection = sdk.Editing.getSelection();
         if (!selection || selection.objectType !== 'segment' || !selection.ids || selection.ids.length !== 1) return;
         const segId = Number(selection.ids[0]);
